@@ -20,11 +20,13 @@ Build the LightMixer framework — any LLM in, photonic language chip out: conve
 - [x] Spark-X2.5-4B spec OBSERVED and trusted (from local GGUF): 36 layers, d_model 2560, d_ff 10240, vocab 131072, SwiGLU, tied embeddings, 4.11B params — all 290 tensor names map, fused attn_qkv + attn_gate dropped per layer (108 attn tensors); design arithmetic corrected to observed spec (attention = 25.0% of streamable, mixer 21–319 µJ/token, 2,465×–36,962× below baseline)
 - [x] Stage A · module 3: toy proof — parent re-verified 115/115 full suite. **Native LightMixer BEATS the attention source** (val 2.2846 vs 2.4170, ppl 9.82 vs 11.21, 21.3% fewer params, same 600-step budget); zero-shot conversion is catastrophic (+19.33 nats = untrained level) but 250 recovery steps close it to +0.069 nats; fft≡mesh and generate≡generate_streaming byte-identical. Artifacts: results/toy/proof_report.md (+4 checkpoints). Verdict: mixer-for-decoders hypothesis HOLDS at toy scale via trained paths; zero-shot path A dead — converter mixer-init needs rework (zero-init ablation starts 9.69 vs identity 21.74)
 
+- [x] Stage A · module 4: noise + cost model + mesh — parent re-verified **152/152**. **Reciprocity CLOSED** (transfer-matrix physics: reverse mesh = exact inverse DFT; second-mesh fallback dead). modReLU fix chosen: **STE** (only learnable mode; preifft stays gradient-dead). **ENOB-6 channel effectively free** (degradation starts ENOB 5; QAT stress point 4–5). Cost model v1: photonic 604 mJ/token vs electronic 624 vs baseline 785 (~23% energy saving, honest FFN wall — 75% of bytes still streamed). GDS spec v0: results/mesh/dft_w16_spec.json (120 MZIs, 240 heaters, ~0.19 mm²). notes/A4-report.md holds the handoff.
+
 ### In Progress
-- [ ] Stage A · module 4: photonic noise model (ENOB calibrated on ADC/DAC stages per module-3 evidence) + cost model v1 (observed Spark spec vs Jetson baseline) + Clements mesh decomposition/GDS spec — subagent dispatched; parent verifies, wires exports, commits, then Stage A gate
+- [ ] (nothing — Stage A build modules 1–4 complete; gate decision pending)
 
 ### Not Started
-- [ ] Stage A gate: Spark-4B-class zero-shot via memory-aware harness (Spark-1.7B full-model ppl as in-RAM reference)
+- [ ] Stage A gate: converter mixer-init rework (zero-init/norm-recalibration per module-3 finding), then Spark-4B-class zero-shot via memory-aware harness (Spark-1.7B full-model ppl as in-RAM reference)
 - [ ] Stage B: ENOB QAT + mesh GDS spec + reciprocity validation
 - [ ] Stage C: IHP SG13G2 companion die (register by 2027-03-29)
 - [ ] Stage D: photonics tile + hybrid demo
@@ -51,11 +53,12 @@ Build the LightMixer framework — any LLM in, photonic language chip out: conve
 - **Confirmed (module 3):** identity-init mixer doubles residual scale per block (x + norm(x)) — burns ~100/600 native steps on scale repair and is why zero-shot conversion lands at untrained level; converter mixer-init rework (zero-init or norm-recalibration) queued before the Spark-4B gate.
 - **Risk:** per-heater tuning power unknown (NOT FOUND, dossier 01) → **Mitigation:** pilot-tone calibration; staged bring-up.
 - **Risk:** FFN wall stands (67% of params still streamed) → stated honestly; Stage E optional.
-- **Spec choice (open):** modReLU bias has zero gradient a.e. through sign() (A1 finding #6) → module 4/QAT must decide: STE on the bias, or FFTNet's pre-IFFT complex modReLU placement.
+- **Spec choice (open):** modReLU bias zero gradient → **RESOLVED (module 4): STE installed** (only learnable mode, +5e-5 nats cost = a wash; preifft kept as manual spectral-shrinkage hyperparameter).
+- **Housekeeping:** `tests/test_mixer.py::test_T_scaling_vs_attention` is load-sensitive (one flake under full-suite load, passes isolated) — de-flake in a later module (not module 4's file set).
 - **Blocker:** none.
 
 ## 5. Next Step (only ONE)
-Stage A module 4: land the photonic noise model + cost model v1 + Clements mesh decomposition (GDS spec v0) with passing tests; parent verifies, wires exports, commits — then the Stage A gate decision (Spark-4B memory-aware zero-shot harness).
+Stage A gate decision (with the user): the evidence says rework the converter's mixer-init FIRST (module-3 found identity-init doubles residual scale — zero-shot lands at untrained level; zero-init ablation started at 9.69 vs 21.74), THEN spend the Spark-4B memory-aware zero-shot compute. After the gate: Stage B (ENOB 4–5 QAT + KLayout GDS from results/mesh/dft_w16_spec.json).
 
 ## 6. Environment & Tooling Notes
 - Runtime: Jetson (Linux tegra), 8GB; python3.10 for project venv (Hermes python is 3.14 — keep separate)
@@ -72,6 +75,8 @@ Stage A module 4: land the photonic noise model + cost model v1 + Clements mesh 
 - 2026-11-27: Module 2 run 1 died on Ollama Cloud session usage limit (HTTP 429, no code written). User switched provider to z-ai/glm-5.3 via Nous Portal. Recon salvaged from the failed transcript (Spark GGUF path, d_model 2560, vocab 131072, FUSED attn_qkv naming, per-tensor Q4_K/Q6_K/F32 mix, gguf-py import path) folded into brief-A2. Module 2 re-dispatched.
 - 2026-11-27: Module 2 landed and parent-verified (100/100 full suite; 28/28 module tests); Spark-4B spec fully observed (36L/2560d/10240ffn/131072v swiglu tied; all 290 names map; 108 attn tensors drop). Design arithmetic corrected to observed spec: attention = 25.0% of streamable params, mixer 21–319 µJ/token. Committed; module 3 (toy proof) dispatched.
 - 2026-11-27: Module 3 run 1 cut off mid-run by a gateway exit (4 modules written, proof not run); continued on its own conversation and completed: 115/115 suite, proof artifacts in results/toy/. Native mixer beats attention source (-0.132 nats, 21% fewer params); recovery closes the 19.3-nat zero-shot gap to +0.069; parity byte-identical. Noise priorities measured (ADC-out > DAC-in >> spectrum). modrelu_bias dead-parameter confirmed. Module 4 dispatched with the evidence folded in.
+- 2026-11-27: Module 4 run 1 died on Nous credits (HTTP 402) after 32 min — heavy salvage on disk: noise.py (12 tests pass), mesh.py (tests pass, GDS spec written, reciprocity validated), costmodel.py written untested; suite at 140. Brief-A4 patched with salvage status; module 4 re-dispatched on the current Ollama Cloud provider to complete tests + experiments.
+- 2026-11-27: Module 4 COMPLETED and parent-verified (152/152): reciprocity closed in the physics model, STE modReLU fix chosen with measurements, ENOB-6 free, cost model v1 (604/624/785 mJ per token — photonic/electronic/baseline), GDS spec v0. Stage A build complete (modules 1–4, 37+ tests each verified). Committed + pushed. Next: Stage A gate — mixer-init rework, then Spark-4B zero-shot.
 
 ## 8. References
 - Plan: `.hermes/plans/2026-11-27-kickoff.md`

@@ -1,0 +1,1063 @@
+{
+  "assumptions": [
+    "BEND_RADIUS_UM / MZI_LENGTH_UM / WAVEGUIDE_PITCH_UM are ASSUMPTIONS (CORNERSTONE-class 220nm SOI passive-with-heaters, dossier 01; pending PDK) \u2014 brief-A4",
+    "theta -> heater-power mapping is coupler-convention-dependent; calibrate at bring-up (per-heater tuning power NOT FOUND, dossier 01)",
+    "static program: heaters tuned ONCE per model load, never re-tuned per token (FRAMEWORK_DESIGN \u00a71)"
+  ],
+  "expected_mzi_count": 120,
+  "footprint": {
+    "area_mm2": 0.1904,
+    "bend_radius_um": 20.0,
+    "length_um": 2240.0,
+    "model": "length = layers * (MZI_length + 2*bend) ; width = (N-1)*pitch + 2*bend \u2014 order-of-magnitude only",
+    "mzi_length_um": 100.0,
+    "waveguide_pitch_um": 3.0,
+    "width_um": 85.0
+  },
+  "format": "lightmix-gds-spec-v0",
+  "heater_count": 240,
+  "heater_count_per_mzi": 2,
+  "layer_sizes": [
+    8,
+    7,
+    8,
+    7,
+    8,
+    7,
+    8,
+    7,
+    8,
+    7,
+    8,
+    7,
+    8,
+    7,
+    8,
+    7
+  ],
+  "layers": 16,
+  "mesh_size": 16,
+  "mzi_count": 120,
+  "mzi_encounters_per_row": [
+    8,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    8
+  ],
+  "mzis": [
+    {
+      "heater_input_phase_rad": 3.141592653589793,
+      "heater_internal_phase_rad": 1.570796326794897,
+      "m": 0,
+      "n": 14,
+      "phi": 3.141592653589793,
+      "theta": 0.7853981633974485
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897905,
+      "heater_internal_phase_rad": 0.67540378107778,
+      "m": 0,
+      "n": 12,
+      "phi": 3.1415926535897905,
+      "theta": 0.33770189053889
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897873,
+      "heater_internal_phase_rad": 0.46092853415100815,
+      "m": 0,
+      "n": 10,
+      "phi": 3.1415926535897873,
+      "theta": 0.23046426707550408
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897913,
+      "heater_internal_phase_rad": 0.39269908169871676,
+      "m": 0,
+      "n": 8,
+      "phi": 3.1415926535897913,
+      "theta": 0.19634954084935838
+    },
+    {
+      "heater_input_phase_rad": -3.1415926535897993,
+      "heater_internal_phase_rad": 0.39269908169872236,
+      "m": 0,
+      "n": 6,
+      "phi": -3.1415926535897993,
+      "theta": 0.19634954084936118
+    },
+    {
+      "heater_input_phase_rad": -3.1415926535898047,
+      "heater_internal_phase_rad": 0.46092853415101553,
+      "m": 0,
+      "n": 4,
+      "phi": -3.1415926535898047,
+      "theta": 0.23046426707550777
+    },
+    {
+      "heater_input_phase_rad": -3.1415926535897967,
+      "heater_internal_phase_rad": 0.675403781077778,
+      "m": 0,
+      "n": 2,
+      "phi": -3.1415926535897967,
+      "theta": 0.337701890538889
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589793,
+      "heater_internal_phase_rad": 1.5707963267948966,
+      "m": 0,
+      "n": 0,
+      "phi": -3.141592653589793,
+      "theta": 0.7853981633974483
+    },
+    {
+      "heater_input_phase_rad": -9.968119101714764e-16,
+      "heater_internal_phase_rad": 2.324523613003597,
+      "m": 1,
+      "n": 13,
+      "phi": -9.968119101714764e-16,
+      "theta": 1.1622618065017984
+    },
+    {
+      "heater_input_phase_rad": -6.983213463696376e-15,
+      "heater_internal_phase_rad": 1.4744654743320618,
+      "m": 1,
+      "n": 11,
+      "phi": -6.983213463696376e-15,
+      "theta": 0.7372327371660309
+    },
+    {
+      "heater_input_phase_rad": -9.641285779701646e-15,
+      "heater_internal_phase_rad": 1.178635021488986,
+      "m": 1,
+      "n": 9,
+      "phi": -9.641285779701646e-15,
+      "theta": 0.589317510744493
+    },
+    {
+      "heater_input_phase_rad": -6.092051416675996e-15,
+      "heater_internal_phase_rad": 1.1000301130946262,
+      "m": 1,
+      "n": 7,
+      "phi": -6.092051416675996e-15,
+      "theta": 0.5500150565473131
+    },
+    {
+      "heater_input_phase_rad": -1.3444123437508345e-14,
+      "heater_internal_phase_rad": 1.1786350214889982,
+      "m": 1,
+      "n": 5,
+      "phi": -1.3444123437508345e-14,
+      "theta": 0.5893175107444991
+    },
+    {
+      "heater_input_phase_rad": -1.7694326672105e-14,
+      "heater_internal_phase_rad": 1.4744654743320695,
+      "m": 1,
+      "n": 3,
+      "phi": -1.7694326672105e-14,
+      "theta": 0.7372327371660348
+    },
+    {
+      "heater_input_phase_rad": -4.748859060042777e-15,
+      "heater_internal_phase_rad": 2.3245236130035956,
+      "m": 1,
+      "n": 1,
+      "phi": -4.748859060042777e-15,
+      "theta": 1.1622618065017978
+    },
+    {
+      "heater_input_phase_rad": -1.6240007019410363e-15,
+      "heater_internal_phase_rad": 1.7593045454368628,
+      "m": 2,
+      "n": 14,
+      "phi": -1.6240007019410363e-15,
+      "theta": 0.8796522727184314
+    },
+    {
+      "heater_input_phase_rad": -4.440892098500626e-16,
+      "heater_internal_phase_rad": 2.581875790263353,
+      "m": 2,
+      "n": 12,
+      "phi": -4.440892098500626e-16,
+      "theta": 1.2909378951316766
+    },
+    {
+      "heater_input_phase_rad": -3.9968028886505635e-15,
+      "heater_internal_phase_rad": 1.9390443202994998,
+      "m": 2,
+      "n": 10,
+      "phi": -3.9968028886505635e-15,
+      "theta": 0.9695221601497499
+    },
+    {
+      "heater_input_phase_rad": 6.283185307179574,
+      "heater_internal_phase_rad": 1.7143471477870842,
+      "m": 2,
+      "n": 8,
+      "phi": 6.283185307179574,
+      "theta": 0.8571735738935421
+    },
+    {
+      "heater_input_phase_rad": 6.283185307179581,
+      "heater_internal_phase_rad": 1.7143471477870853,
+      "m": 2,
+      "n": 6,
+      "phi": 6.283185307179581,
+      "theta": 0.8571735738935427
+    },
+    {
+      "heater_input_phase_rad": -7.549516567451064e-15,
+      "heater_internal_phase_rad": 1.9390443202995056,
+      "m": 2,
+      "n": 4,
+      "phi": -7.549516567451064e-15,
+      "theta": 0.9695221601497528
+    },
+    {
+      "heater_input_phase_rad": -1.7319479184152442e-14,
+      "heater_internal_phase_rad": 2.581875790263357,
+      "m": 2,
+      "n": 2,
+      "phi": -1.7319479184152442e-14,
+      "theta": 1.2909378951316786
+    },
+    {
+      "heater_input_phase_rad": 6.283185307179579,
+      "heater_internal_phase_rad": 1.7593045454368625,
+      "m": 2,
+      "n": 0,
+      "phi": 6.283185307179579,
+      "theta": 0.8796522727184313
+    },
+    {
+      "heater_input_phase_rad": -1.9272964448425566e-15,
+      "heater_internal_phase_rad": 2.167167950790562,
+      "m": 3,
+      "n": 13,
+      "phi": -1.9272964448425566e-15,
+      "theta": 1.083583975395281
+    },
+    {
+      "heater_input_phase_rad": 6.1444377846673355e-16,
+      "heater_internal_phase_rad": 2.732087458438591,
+      "m": 3,
+      "n": 11,
+      "phi": 6.1444377846673355e-16,
+      "theta": 1.3660437292192955
+    },
+    {
+      "heater_input_phase_rad": -3.0881157628905415e-15,
+      "heater_internal_phase_rad": 2.267832702311351,
+      "m": 3,
+      "n": 9,
+      "phi": -3.0881157628905415e-15,
+      "theta": 1.1339163511556756
+    },
+    {
+      "heater_input_phase_rad": -1.2731395943987183e-14,
+      "heater_internal_phase_rad": 2.148456946491053,
+      "m": 3,
+      "n": 7,
+      "phi": -1.2731395943987183e-14,
+      "theta": 1.0742284732455265
+    },
+    {
+      "heater_input_phase_rad": -2.2316900504511123e-15,
+      "heater_internal_phase_rad": 2.2678327023113485,
+      "m": 3,
+      "n": 5,
+      "phi": -2.2316900504511123e-15,
+      "theta": 1.1339163511556742
+    },
+    {
+      "heater_input_phase_rad": -5.919747396742626e-15,
+      "heater_internal_phase_rad": 2.732087458438593,
+      "m": 3,
+      "n": 3,
+      "phi": -5.919747396742626e-15,
+      "theta": 1.3660437292192964
+    },
+    {
+      "heater_input_phase_rad": -1.8991874075811912e-14,
+      "heater_internal_phase_rad": 2.167167950790573,
+      "m": 3,
+      "n": 1,
+      "phi": -1.8991874075811912e-14,
+      "theta": 1.0835839753952865
+    },
+    {
+      "heater_input_phase_rad": -2.220446049250313e-15,
+      "heater_internal_phase_rad": 1.2914509089435633,
+      "m": 4,
+      "n": 14,
+      "phi": -2.220446049250313e-15,
+      "theta": 0.6457254544717816
+    },
+    {
+      "heater_input_phase_rad": -2.1367058458883744e-15,
+      "heater_internal_phase_rad": 2.4136829312150727,
+      "m": 4,
+      "n": 12,
+      "phi": -2.1367058458883744e-15,
+      "theta": 1.2068414656075364
+    },
+    {
+      "heater_input_phase_rad": 1.3322676295501878e-15,
+      "heater_internal_phase_rad": 2.84114369507717,
+      "m": 4,
+      "n": 10,
+      "phi": 1.3322676295501878e-15,
+      "theta": 1.420571847538585
+    },
+    {
+      "heater_input_phase_rad": -2.220446049250313e-15,
+      "heater_internal_phase_rad": 2.531032178089847,
+      "m": 4,
+      "n": 8,
+      "phi": -2.220446049250313e-15,
+      "theta": 1.2655160890449235
+    },
+    {
+      "heater_input_phase_rad": -1.1546319456101628e-14,
+      "heater_internal_phase_rad": 2.531032178089845,
+      "m": 4,
+      "n": 6,
+      "phi": -1.1546319456101628e-14,
+      "theta": 1.2655160890449224
+    },
+    {
+      "heater_input_phase_rad": -1.3322676295501878e-15,
+      "heater_internal_phase_rad": 2.8411436950771702,
+      "m": 4,
+      "n": 4,
+      "phi": -1.3322676295501878e-15,
+      "theta": 1.4205718475385851
+    },
+    {
+      "heater_input_phase_rad": -4.884981308350689e-15,
+      "heater_internal_phase_rad": 2.4136829312150794,
+      "m": 4,
+      "n": 2,
+      "phi": -4.884981308350689e-15,
+      "theta": 1.2068414656075397
+    },
+    {
+      "heater_input_phase_rad": -2.3536598338156205e-14,
+      "heater_internal_phase_rad": 1.2914509089435766,
+      "m": 4,
+      "n": 0,
+      "phi": -2.3536598338156205e-14,
+      "theta": 0.6457254544717883
+    },
+    {
+      "heater_input_phase_rad": -1.9915985002059232e-16,
+      "heater_internal_phase_rad": 1.7675468284566667,
+      "m": 5,
+      "n": 13,
+      "phi": -1.9915985002059232e-16,
+      "theta": 0.8837734142283333
+    },
+    {
+      "heater_input_phase_rad": -1.7675163581812499e-15,
+      "heater_internal_phase_rad": 2.6039203706364686,
+      "m": 5,
+      "n": 11,
+      "phi": -1.7675163581812499e-15,
+      "theta": 1.3019601853182343
+    },
+    {
+      "heater_input_phase_rad": 8.106083154225678e-16,
+      "heater_internal_phase_rad": 2.9321230207159483,
+      "m": 5,
+      "n": 9,
+      "phi": 8.106083154225678e-16,
+      "theta": 1.4660615103579742
+    },
+    {
+      "heater_input_phase_rad": -1.5279658996863215e-15,
+      "heater_internal_phase_rad": 2.7692046707490796,
+      "m": 5,
+      "n": 7,
+      "phi": -1.5279658996863215e-15,
+      "theta": 1.3846023353745398
+    },
+    {
+      "heater_input_phase_rad": -1.141998837586314e-14,
+      "heater_internal_phase_rad": 2.932123020715948,
+      "m": 5,
+      "n": 5,
+      "phi": -1.141998837586314e-14,
+      "theta": 1.466061510357974
+    },
+    {
+      "heater_input_phase_rad": 1.0988892916701188e-16,
+      "heater_internal_phase_rad": 2.6039203706364704,
+      "m": 5,
+      "n": 3,
+      "phi": 1.0988892916701188e-16,
+      "theta": 1.3019601853182352
+    },
+    {
+      "heater_input_phase_rad": 6.283185307179579,
+      "heater_internal_phase_rad": 1.7675468284566704,
+      "m": 5,
+      "n": 1,
+      "phi": 6.283185307179579,
+      "theta": 0.8837734142283352
+    },
+    {
+      "heater_input_phase_rad": 5.329070518200751e-15,
+      "heater_internal_phase_rad": 1.0430481366344784,
+      "m": 6,
+      "n": 14,
+      "phi": 5.329070518200751e-15,
+      "theta": 0.5215240683172392
+    },
+    {
+      "heater_input_phase_rad": -1.7763568394002505e-15,
+      "heater_internal_phase_rad": 2.099470116154193,
+      "m": 6,
+      "n": 12,
+      "phi": -1.7763568394002505e-15,
+      "theta": 1.0497350580770966
+    },
+    {
+      "heater_input_phase_rad": 1.2443526990592568e-15,
+      "heater_internal_phase_rad": 2.7507064602998703,
+      "m": 6,
+      "n": 10,
+      "phi": 1.2443526990592568e-15,
+      "theta": 1.3753532301499352
+    },
+    {
+      "heater_input_phase_rad": 7.105427357601002e-15,
+      "heater_internal_phase_rad": 2.9968150320805043,
+      "m": 6,
+      "n": 8,
+      "phi": 7.105427357601002e-15,
+      "theta": 1.4984075160402521
+    },
+    {
+      "heater_input_phase_rad": 3.1086244689504383e-15,
+      "heater_internal_phase_rad": 2.9968150320805025,
+      "m": 6,
+      "n": 6,
+      "phi": 3.1086244689504383e-15,
+      "theta": 1.4984075160402512
+    },
+    {
+      "heater_input_phase_rad": -8.881784197001252e-15,
+      "heater_internal_phase_rad": 2.750706460299874,
+      "m": 6,
+      "n": 4,
+      "phi": -8.881784197001252e-15,
+      "theta": 1.375353230149937
+    },
+    {
+      "heater_input_phase_rad": -3.787126034485034e-15,
+      "heater_internal_phase_rad": 2.0994701161541824,
+      "m": 6,
+      "n": 2,
+      "phi": -3.787126034485034e-15,
+      "theta": 1.0497350580770912
+    },
+    {
+      "heater_input_phase_rad": 9.605067191079748e-15,
+      "heater_internal_phase_rad": 1.0430481366344626,
+      "m": 6,
+      "n": 0,
+      "phi": 9.605067191079748e-15,
+      "theta": 0.5215240683172313
+    },
+    {
+      "heater_input_phase_rad": 1.0903070396230973e-14,
+      "heater_internal_phase_rad": 1.586788773079688,
+      "m": 7,
+      "n": 13,
+      "phi": 1.0903070396230973e-14,
+      "theta": 0.793394386539844
+    },
+    {
+      "heater_input_phase_rad": -9.525033256871907e-15,
+      "heater_internal_phase_rad": 2.429933372218151,
+      "m": 7,
+      "n": 11,
+      "phi": -9.525033256871907e-15,
+      "theta": 1.2149666861090755
+    },
+    {
+      "heater_input_phase_rad": -2.2318228977587095e-14,
+      "heater_internal_phase_rad": 2.9694270899604316,
+      "m": 7,
+      "n": 9,
+      "phi": -2.2318228977587095e-14,
+      "theta": 1.4847135449802158
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589749,
+      "heater_internal_phase_rad": 2.8637891236734228,
+      "m": 7,
+      "n": 7,
+      "phi": -3.141592653589749,
+      "theta": 1.4318945618367114
+    },
+    {
+      "heater_input_phase_rad": -1.7549825587205205e-14,
+      "heater_internal_phase_rad": 2.9694270899604356,
+      "m": 7,
+      "n": 5,
+      "phi": -1.7549825587205205e-14,
+      "theta": 1.4847135449802178
+    },
+    {
+      "heater_input_phase_rad": -1.6431300764452317e-14,
+      "heater_internal_phase_rad": 2.4299333722181387,
+      "m": 7,
+      "n": 3,
+      "phi": -1.6431300764452317e-14,
+      "theta": 1.2149666861090693
+    },
+    {
+      "heater_input_phase_rad": 8.43769498715119e-15,
+      "heater_internal_phase_rad": 1.5867887730796761,
+      "m": 7,
+      "n": 1,
+      "phi": 8.43769498715119e-15,
+      "theta": 0.7933943865398381
+    },
+    {
+      "heater_input_phase_rad": -2.1316282072803006e-14,
+      "heater_internal_phase_rad": 0.8719991373451189,
+      "m": 8,
+      "n": 14,
+      "phi": -2.1316282072803006e-14,
+      "theta": 0.43599956867255946
+    },
+    {
+      "heater_input_phase_rad": 2.555801432128304e-14,
+      "heater_internal_phase_rad": 1.9418636801565667,
+      "m": 8,
+      "n": 12,
+      "phi": 2.555801432128304e-14,
+      "theta": 0.9709318400782834
+    },
+    {
+      "heater_input_phase_rad": 2.2648549702353193e-14,
+      "heater_internal_phase_rad": 2.5521386975203417,
+      "m": 8,
+      "n": 10,
+      "phi": 2.2648549702353193e-14,
+      "theta": 1.2760693487601709
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897816,
+      "heater_internal_phase_rad": 2.430547017600949,
+      "m": 8,
+      "n": 8,
+      "phi": 3.1415926535897816,
+      "theta": 1.2152735088004745
+    },
+    {
+      "heater_input_phase_rad": 5.3290705182007514e-14,
+      "heater_internal_phase_rad": 2.430547017600946,
+      "m": 8,
+      "n": 6,
+      "phi": 5.3290705182007514e-14,
+      "theta": 1.215273508800473
+    },
+    {
+      "heater_input_phase_rad": 1.365776434115825e-14,
+      "heater_internal_phase_rad": 2.552138697520337,
+      "m": 8,
+      "n": 4,
+      "phi": 1.365776434115825e-14,
+      "theta": 1.2760693487601684
+    },
+    {
+      "heater_input_phase_rad": -3.393174694928582e-15,
+      "heater_internal_phase_rad": 1.9418636801565687,
+      "m": 8,
+      "n": 2,
+      "phi": -3.393174694928582e-15,
+      "theta": 0.9709318400782844
+    },
+    {
+      "heater_input_phase_rad": -3.822854305292809e-15,
+      "heater_internal_phase_rad": 0.8719991373451026,
+      "m": 8,
+      "n": 0,
+      "phi": -3.822854305292809e-15,
+      "theta": 0.4359995686725513
+    },
+    {
+      "heater_input_phase_rad": -4.420976113498567e-14,
+      "heater_internal_phase_rad": 1.578214815046136,
+      "m": 9,
+      "n": 13,
+      "phi": -4.420976113498567e-14,
+      "theta": 0.789107407523068
+    },
+    {
+      "heater_input_phase_rad": 2.266215559059191e-15,
+      "heater_internal_phase_rad": 2.606799249829915,
+      "m": 9,
+      "n": 11,
+      "phi": 2.266215559059191e-15,
+      "theta": 1.3033996249149575
+    },
+    {
+      "heater_input_phase_rad": -3.1415926535897745,
+      "heater_internal_phase_rad": 2.6797422568364855,
+      "m": 9,
+      "n": 9,
+      "phi": -3.1415926535897745,
+      "theta": 1.3398711284182427
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589784,
+      "heater_internal_phase_rad": 1.8943624106530685,
+      "m": 9,
+      "n": 7,
+      "phi": -3.141592653589784,
+      "theta": 0.9471812053265343
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589734,
+      "heater_internal_phase_rad": 2.6797422568364886,
+      "m": 9,
+      "n": 5,
+      "phi": -3.141592653589734,
+      "theta": 1.3398711284182443
+    },
+    {
+      "heater_input_phase_rad": -9.769962616701378e-15,
+      "heater_internal_phase_rad": 2.6067992498299164,
+      "m": 9,
+      "n": 3,
+      "phi": -9.769962616701378e-15,
+      "theta": 1.3033996249149582
+    },
+    {
+      "heater_input_phase_rad": -1.554312234475219e-14,
+      "heater_internal_phase_rad": 1.5782148150461153,
+      "m": 9,
+      "n": 1,
+      "phi": -1.554312234475219e-14,
+      "theta": 0.7891074075230576
+    },
+    {
+      "heater_input_phase_rad": 2.689028195083323e-14,
+      "heater_internal_phase_rad": 0.7444936961048862,
+      "m": 10,
+      "n": 14,
+      "phi": 2.689028195083323e-14,
+      "theta": 0.3722468480524431
+    },
+    {
+      "heater_input_phase_rad": -2.269431921216207e-14,
+      "heater_internal_phase_rad": 1.840690707318115,
+      "m": 10,
+      "n": 12,
+      "phi": -2.269431921216207e-14,
+      "theta": 0.9203453536590575
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897776,
+      "heater_internal_phase_rad": 2.3668365279090864,
+      "m": 10,
+      "n": 10,
+      "phi": 3.1415926535897776,
+      "theta": 1.1834182639545432
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897856,
+      "heater_internal_phase_rad": 1.5316958669364051,
+      "m": 10,
+      "n": 8,
+      "phi": 3.1415926535897856,
+      "theta": 0.7658479334682026
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897727,
+      "heater_internal_phase_rad": 1.5316958669364102,
+      "m": 10,
+      "n": 6,
+      "phi": 3.1415926535897727,
+      "theta": 0.7658479334682051
+    },
+    {
+      "heater_input_phase_rad": 3.5331332185867544e-14,
+      "heater_internal_phase_rad": 2.366836527909084,
+      "m": 10,
+      "n": 4,
+      "phi": 3.5331332185867544e-14,
+      "theta": 1.183418263954542
+    },
+    {
+      "heater_input_phase_rad": 6.982555024435433e-15,
+      "heater_internal_phase_rad": 1.8406907073181165,
+      "m": 10,
+      "n": 2,
+      "phi": 6.982555024435433e-15,
+      "theta": 0.9203453536590582
+    },
+    {
+      "heater_input_phase_rad": -7.342757046114192e-15,
+      "heater_internal_phase_rad": 0.7444936961048861,
+      "m": 10,
+      "n": 0,
+      "phi": -7.342757046114192e-15,
+      "theta": 0.37224684805244307
+    },
+    {
+      "heater_input_phase_rad": 1.0014891976530848e-14,
+      "heater_internal_phase_rad": 1.8547070374958443,
+      "m": 11,
+      "n": 13,
+      "phi": 1.0014891976530848e-14,
+      "theta": 0.9273535187479222
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589599,
+      "heater_internal_phase_rad": 3.0893223926463667,
+      "m": 11,
+      "n": 11,
+      "phi": -3.141592653589599,
+      "theta": 1.5446611963231833
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589771,
+      "heater_internal_phase_rad": 1.9941230821559557,
+      "m": 11,
+      "n": 9,
+      "phi": -3.141592653589771,
+      "theta": 0.9970615410779778
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589758,
+      "heater_internal_phase_rad": 1.9618676731747942,
+      "m": 11,
+      "n": 7,
+      "phi": -3.141592653589758,
+      "theta": 0.9809338365873971
+    },
+    {
+      "heater_input_phase_rad": -3.1415926535897767,
+      "heater_internal_phase_rad": 1.9941230821559608,
+      "m": 11,
+      "n": 5,
+      "phi": -3.1415926535897767,
+      "theta": 0.9970615410779804
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589676,
+      "heater_internal_phase_rad": 3.089322392646373,
+      "m": 11,
+      "n": 3,
+      "phi": -3.141592653589676,
+      "theta": 1.5446611963231864
+    },
+    {
+      "heater_input_phase_rad": -2.220446049250313e-15,
+      "heater_internal_phase_rad": 1.8547070374958372,
+      "m": 11,
+      "n": 1,
+      "phi": -2.220446049250313e-15,
+      "theta": 0.9273535187479186
+    },
+    {
+      "heater_input_phase_rad": 2.6002103531133105e-14,
+      "heater_internal_phase_rad": 0.6917267071686792,
+      "m": 12,
+      "n": 14,
+      "phi": 2.6002103531133105e-14,
+      "theta": 0.3458633535843396
+    },
+    {
+      "heater_input_phase_rad": 3.141592653589585,
+      "heater_internal_phase_rad": 2.216266565386139,
+      "m": 12,
+      "n": 12,
+      "phi": 3.141592653589585,
+      "theta": 1.1081332826930694
+    },
+    {
+      "heater_input_phase_rad": 3.141592653589748,
+      "heater_internal_phase_rad": 1.5124401672577674,
+      "m": 12,
+      "n": 10,
+      "phi": 3.141592653589748,
+      "theta": 0.7562200836288837
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897647,
+      "heater_internal_phase_rad": 1.0650943617175512,
+      "m": 12,
+      "n": 8,
+      "phi": 3.1415926535897647,
+      "theta": 0.5325471808587756
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897722,
+      "heater_internal_phase_rad": 1.0650943617175517,
+      "m": 12,
+      "n": 6,
+      "phi": 3.1415926535897722,
+      "theta": 0.5325471808587758
+    },
+    {
+      "heater_input_phase_rad": 3.141592653589692,
+      "heater_internal_phase_rad": 1.512440167257785,
+      "m": 12,
+      "n": 4,
+      "phi": 3.141592653589692,
+      "theta": 0.7562200836288925
+    },
+    {
+      "heater_input_phase_rad": 1.5180318742210594e-14,
+      "heater_internal_phase_rad": 2.216266565386131,
+      "m": 12,
+      "n": 2,
+      "phi": 1.5180318742210594e-14,
+      "theta": 1.1081332826930654
+    },
+    {
+      "heater_input_phase_rad": 1.2585186978405643e-14,
+      "heater_internal_phase_rad": 0.6917267071686874,
+      "m": 12,
+      "n": 0,
+      "phi": 1.2585186978405643e-14,
+      "theta": 0.3458633535843437
+    },
+    {
+      "heater_input_phase_rad": -1.1546319456101625e-14,
+      "heater_internal_phase_rad": 2.529493358018369,
+      "m": 13,
+      "n": 13,
+      "phi": -1.1546319456101625e-14,
+      "theta": 1.2647466790091846
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589722,
+      "heater_internal_phase_rad": 2.312117753552007,
+      "m": 13,
+      "n": 11,
+      "phi": -3.141592653589722,
+      "theta": 1.1560588767760036
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589724,
+      "heater_internal_phase_rad": 2.4007805663907713,
+      "m": 13,
+      "n": 9,
+      "phi": -3.141592653589724,
+      "theta": 1.2003902831953857
+    },
+    {
+      "heater_input_phase_rad": -3.1415926535897385,
+      "heater_internal_phase_rad": 2.4392651764232336,
+      "m": 13,
+      "n": 7,
+      "phi": -3.1415926535897385,
+      "theta": 1.2196325882116168
+    },
+    {
+      "heater_input_phase_rad": -3.1415926535897465,
+      "heater_internal_phase_rad": 2.4007805663908064,
+      "m": 13,
+      "n": 5,
+      "phi": -3.1415926535897465,
+      "theta": 1.2003902831954032
+    },
+    {
+      "heater_input_phase_rad": -3.141592653589763,
+      "heater_internal_phase_rad": 2.312117753552018,
+      "m": 13,
+      "n": 3,
+      "phi": -3.141592653589763,
+      "theta": 1.156058876776009
+    },
+    {
+      "heater_input_phase_rad": -2.220446049250313e-15,
+      "heater_internal_phase_rad": 2.5294933580183865,
+      "m": 13,
+      "n": 1,
+      "phi": -2.220446049250313e-15,
+      "theta": 1.2647466790091932
+    },
+    {
+      "heater_input_phase_rad": 1.0903070396230973e-14,
+      "heater_internal_phase_rad": 1.2493097851324781,
+      "m": 14,
+      "n": 14,
+      "phi": 1.0903070396230973e-14,
+      "theta": 0.6246548925662391
+    },
+    {
+      "heater_input_phase_rad": 3.141592653589746,
+      "heater_internal_phase_rad": 1.2493097851324848,
+      "m": 14,
+      "n": 12,
+      "phi": 3.141592653589746,
+      "theta": 0.6246548925662424
+    },
+    {
+      "heater_input_phase_rad": 3.141592653589714,
+      "heater_internal_phase_rad": 0.5804013341968377,
+      "m": 14,
+      "n": 10,
+      "phi": 3.141592653589714,
+      "theta": 0.29020066709841885
+    },
+    {
+      "heater_input_phase_rad": 3.141592653589712,
+      "heater_internal_phase_rad": 0.4162140021935434,
+      "m": 14,
+      "n": 8,
+      "phi": 3.141592653589712,
+      "theta": 0.2081070010967717
+    },
+    {
+      "heater_input_phase_rad": 3.141592653589753,
+      "heater_internal_phase_rad": 0.41621400219355,
+      "m": 14,
+      "n": 6,
+      "phi": 3.141592653589753,
+      "theta": 0.208107001096775
+    },
+    {
+      "heater_input_phase_rad": 3.1415926535897705,
+      "heater_internal_phase_rad": 0.580401334196833,
+      "m": 14,
+      "n": 4,
+      "phi": 3.1415926535897705,
+      "theta": 0.2902006670984165
+    },
+    {
+      "heater_input_phase_rad": 1.3798076173987035e-14,
+      "heater_internal_phase_rad": 1.249309785132465,
+      "m": 14,
+      "n": 2,
+      "phi": 1.3798076173987035e-14,
+      "theta": 0.6246548925662325
+    },
+    {
+      "heater_input_phase_rad": 3.552713678800501e-15,
+      "heater_internal_phase_rad": 1.249309785132478,
+      "m": 14,
+      "n": 0,
+      "phi": 3.552713678800501e-15,
+      "theta": 0.624654892566239
+    },
+    {
+      "heater_input_phase_rad": 3.141592653589777,
+      "heater_internal_phase_rad": 2.748893571891068,
+      "m": 15,
+      "n": 13,
+      "phi": 3.141592653589777,
+      "theta": 1.374446785945534
+    },
+    {
+      "heater_input_phase_rad": 3.14159265358976,
+      "heater_internal_phase_rad": 0.785398163397461,
+      "m": 15,
+      "n": 11,
+      "phi": 3.14159265358976,
+      "theta": 0.3926990816987305
+    },
+    {
+      "heater_input_phase_rad": -1.4832579608992094e-13,
+      "heater_internal_phase_rad": 2.7488935718910428,
+      "m": 15,
+      "n": 9,
+      "phi": -1.4832579608992094e-13,
+      "theta": 1.3744467859455214
+    },
+    {
+      "heater_input_phase_rad": -1.3123516445481261e-14,
+      "heater_internal_phase_rad": 1.5707963267948644,
+      "m": 15,
+      "n": 7,
+      "phi": -1.3123516445481261e-14,
+      "theta": 0.7853981633974322
+    },
+    {
+      "heater_input_phase_rad": -1.1102230246251565e-14,
+      "heater_internal_phase_rad": 1.9634954084936405,
+      "m": 15,
+      "n": 5,
+      "phi": -1.1102230246251565e-14,
+      "theta": 0.9817477042468202
+    },
+    {
+      "heater_input_phase_rad": -3.1415926535897833,
+      "heater_internal_phase_rad": 2.3561944901923257,
+      "m": 15,
+      "n": 3,
+      "phi": -3.1415926535897833,
+      "theta": 1.1780972450961629
+    },
+    {
+      "heater_input_phase_rad": 2.4236869828286074e-17,
+      "heater_internal_phase_rad": 1.1780972450961713,
+      "m": 15,
+      "n": 1,
+      "phi": 2.4236869828286074e-17,
+      "theta": 0.5890486225480857
+    }
+  ],
+  "notes": "Spec, not a layout. KLayout scripting deferred to Stage B (no new dependencies assumed installable). Two passes use the same mesh: the reverse pass computes the transpose (reciprocity) = inverse DFT.",
+  "optical_depth": 16,
+  "out_phase_rad": [
+    3.141592653589793,
+    -1.2244901224560565e-16,
+    1.9917551768972167e-16,
+    -3.141592653589792,
+    -1.894243001567185e-14,
+    3.1415926535897807,
+    -3.1415926535897754,
+    -3.1415926535897807,
+    -3.141592653589773,
+    -3.1415926535897825,
+    -3.141592653589618,
+    -3.141592653589746,
+    9.63266975494387e-15,
+    1.6416472582609544e-14,
+    -3.1415926535897754,
+    -3.141592653589776
+  ],
+  "output_phase_shifter_count": 16,
+  "source": "real-form DFT (w=16) scaled by 1/sqrt(w)",
+  "total_heater_count": 256,
+  "waveguide_segments_per_row": [
+    9,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    9
+  ],
+  "window": 16
+}

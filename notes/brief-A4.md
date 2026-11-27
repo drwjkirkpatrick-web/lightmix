@@ -54,3 +54,16 @@ tests/test_mesh.py: (9) clements rebuild ≈ DFT matrix for w=16, 64; (10) trans
 
 ## Return (structured summary)
 files, tests_passed, tests_total, full_suite_total, noise_findings (the modrelu fix recommendation + measured evidence, and the ENOB sweep numbers on the trained model), cost_table (the three-config numbers), reciprocity_verdict (closed or not), deviations, notes for Stage B.
+
+## SALVAGE STATUS from failed run A4-1 (2026-11-27 — read this BEFORE doing anything)
+
+A previous child died on a provider billing limit (HTTP 402 — infrastructure, not your fault) after 32 minutes. Its work is ON DISK and mostly passing. Your job is to VERIFY, COMPLETE, and MEASURE — not to rewrite:
+
+- `lightmix/noise.py` — 524 lines, WRITTEN; its 12 tests in `tests/test_noise.py` ALL PASS already
+- `lightmix/mesh.py` — 729 lines, WRITTEN; `tests/test_mesh.py` (208 lines) PASSES; `results/mesh/dft_w16_spec.json` (1062 lines) already written — Clements + reciprocity validation likely complete
+- `lightmix/costmodel.py` — 439 lines, WRITTEN but NEVER TESTED (the child died ~20 seconds after writing it)
+- `tests/test_costmodel.py` — ABSENT (this is the main missing piece)
+- Full suite currently: 140 passed (115 prior + 25 new from the partial work)
+- The measurement experiments your brief demands (modrelu_bias_fix STE-vs-preifft comparison on results/toy/native.pt, ENOB sweep, cost table vs scripts/design_arithmetic.py) have NOT been reported — run them and report actual numbers.
+
+Procedure: read each existing file first, run its tests, then (1) write tests/test_costmodel.py per brief §costmodel tests 6-8, fixing costmodel.py where tests reveal genuine defects (minimal edits, keep its provenance comments), (2) run the noise experiments and cost table, (3) run the FULL suite, (4) return the structured summary. Do not rewrite working modules.

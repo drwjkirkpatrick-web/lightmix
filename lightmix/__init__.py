@@ -27,6 +27,18 @@ from .data import TinyCharCorpus, build_vocab, decode, encode
 from .baseline import TinyAttentionLM, to_source_tensors
 from .train import evaluate, train
 from .generate import generate, generate_streaming
+from .noise import PhotonicNoise, enob_sweep, modrelu_bias_fix
+from .costmodel import CostModel, SparkSpec, energy_report
+from .mesh import (
+    ClementsMesh,
+    MZI,
+    clements_decompose,
+    dft_mesh,
+    gds_spec,
+    mesh_to_mzi_list,
+    rebuild,
+    transfer_matrix,
+)
 
 __all__ = [
     "LightMixer",
@@ -51,6 +63,20 @@ __all__ = [
     "train",
     "generate",
     "generate_streaming",
+    "PhotonicNoise",
+    "enob_sweep",
+    "modrelu_bias_fix",
+    "CostModel",
+    "SparkSpec",
+    "energy_report",
+    "ClementsMesh",
+    "MZI",
+    "clements_decompose",
+    "dft_mesh",
+    "gds_spec",
+    "mesh_to_mzi_list",
+    "rebuild",
+    "transfer_matrix",
 ]
 
 __version__ = "0.1.0"

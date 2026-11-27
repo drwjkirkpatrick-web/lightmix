@@ -1,0 +1,158 @@
+{
+  "anchors_module3_reproduced": {
+    "full_sweep_val_loss": 2.2846384763717653,
+    "module3_probe_reported": 2.0505,
+    "module3_reported": 2.2846,
+    "note": "harness reproduces module-3's reported val numbers exactly",
+    "probe_128w_clean": 2.050486832857132
+  },
+  "checkpoint": "results/toy/native.pt (module-3 trained native)",
+  "cost_table": {
+    "_cross_check": "observed-spec numbers match scripts/design_arithmetic.py exactly (attention 0.94 B / 25.0% streamable, FFN 2.83 B, total 4.11 B, mixer 212.3 MFLOP/token, 184k crossings, photonic mixer 21.2-318.5 uJ/token); asserted by tests/test_costmodel.py (script run as subprocess)",
+    "baseline": {
+      "energy_j_per_token": 0.785,
+      "energy_range_j_per_token": [
+        0.785,
+        0.785
+      ],
+      "tok_s_estimate": 14.4
+    },
+    "converted_electronic": {
+      "energy_j_per_token": 0.624066,
+      "energy_range_j_per_token": [
+        0.624066,
+        0.624066
+      ],
+      "tok_s_estimate": 18.09
+    },
+    "converted_photonic": {
+      "energy_j_per_token": 0.604392,
+      "energy_range_j_per_token": [
+        0.604244,
+        0.604541
+      ],
+      "tok_s_estimate": 18.7
+    }
+  },
+  "date": "2026-11-27",
+  "enob_sweep_untouched_checkpoint": {
+    "curve": {
+      "10.0": 2.2832959413528444,
+      "2.0": 2.4389505863189695,
+      "3.0": 2.3214057286580405,
+      "4.0": 2.2929839213689167,
+      "5.0": 2.2858409245808917,
+      "6.0": 2.2839939753214518,
+      "8.0": 2.2833529074986774,
+      "inf": 2.2846384763717653
+    },
+    "eval": "full non-overlapping val sweep, 468 windows, seq_len 128",
+    "model": "results/toy/native.pt (untouched)",
+    "seconds": 609.9,
+    "seed": 2026,
+    "sigma_per_enob": {
+      "10.0": 0.000563818622255494,
+      "2.0": 0.14433756729740646,
+      "3.0": 0.07216878364870323,
+      "4.0": 0.036084391824351615,
+      "5.0": 0.018042195912175808,
+      "6.0": 0.009021097956087904,
+      "8.0": 0.002255274489021976,
+      "inf": null
+    }
+  },
+  "modrelu_bias_fix_comparison": {
+    "baseline": {
+      "final_biases": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "post_qat_clean_val": 2.089041769504547,
+      "post_qat_enob6_val": 2.089429557323456,
+      "step0_bias_grads": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "verdict": "dead parameter reproduced: grads exactly 0.0, bias frozen at 0.0"
+    },
+    "preifft": {
+      "final_biases": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "post_qat_clean_val": 2.089041769504547,
+      "post_qat_enob6_val": 2.089429557323456,
+      "step0_bias_grads": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trains_identical_to_baseline_at_b0": true,
+      "verdict": "placement alone does NOT resurrect the gradient (sign() is still piecewise-constant); at the trained bias 0.0 the arm trains bit-identically to baseline \u2014 useful only as a manual spectrum-domain hyperparameter"
+    },
+    "protocol": "fresh checkpoint per arm; ENOB-6 QAT (PhotonicNoise(enob=6) on all three stages), 100 steps AdamW lr 1e-3, batch 8, seq_len 128, seed 2026; val = 128-window probe (module-3 scale), clean + ENOB-6-injected evals after QAT",
+    "recommendation": "ste",
+    "recommendation_evidence": "STE is the only mode that makes the parameter learnable; its noise robustness is a wash with the others (post-QAT ENOB-6 val 2.0895 vs baseline 2.0894 / preifft 2.0894; delta +5e-5 nats, an order of magnitude below the ENOB-6 injection effect itself)",
+    "ste": {
+      "bias_trajectory": [
+        [
+          5.404651165008545e-05,
+          0.001066670985892415,
+          0.0019888689275830984,
+          0.00047852989519014955
+        ],
+        [
+          -0.0018048131605610251,
+          -0.0002574733516667038,
+          0.00014836754417046905,
+          0.000114731679786928
+        ],
+        [
+          -0.0101490318775177,
+          -0.001355311251245439,
+          -0.0015319614904001355,
+          -7.118937355699018e-05
+        ],
+        [
+          -0.012198708020150661,
+          0.00111097760964185,
+          0.0001062993542291224,
+          0.0002149654901586473
+        ]
+      ],
+      "final_biases": [
+        -0.012198708020150661,
+        0.00111097760964185,
+        0.0001062993542291224,
+        0.0002149654901586473
+      ],
+      "post_qat_clean_val": 2.089105546474457,
+      "post_qat_enob6_val": 2.089481830596924,
+      "step0_bias_grad_abs_max": 2.1550804376602173e-06,
+      "verdict": "bias resurrected: nonzero gradient at step 0, all four biases move off 0.0 (layer 0 to -0.0122); forward stays bit-identical to baseline modReLU (STE changes backward only)"
+    }
+  },
+  "module": "lightmix/noise.py (brief-A4 module 4) \u2014 measurement evidence",
+  "single_stage_probes_enob4": {
+    "clean": 2.050486832857132,
+    "delta_vs_clean": {
+      "mixed_window": 0.005550891160964966,
+      "spectrum": -0.0008427202701568604,
+      "window_in": 0.005236417055130005
+    },
+    "enob": 4.0,
+    "eval_windows": 128,
+    "mixed_window": 2.056037724018097,
+    "seed": 2026,
+    "sigma": 0.036084391824351615,
+    "spectrum": 2.049644112586975,
+    "window_in": 2.055723249912262
+  }
+}
