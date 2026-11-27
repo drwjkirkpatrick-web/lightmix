@@ -118,7 +118,7 @@ Bring-up bench (within the ~$500 envelope, per dossier 04): $59 1550nm DFB laser
 
 | Stage | Deliverable | Gate / kill criterion |
 |---|---|---|
-| **A** | `lightmix` core: mixer module, converter, zero-shot eval, cost model v1 | Toy-LM end-to-end (reuse spectral-silicon's 100K-param model); then real-model zero-shot. **Kill:** if zero-shot + brief distillation cannot hold perplexity at toy AND small-real scale, the mixer-for-decoders hypothesis dies → fall back to photonic-FFN MVM (photonic-llm-research Stage 1) |
+| **A** | `lightmix` core: mixer module, converter, zero-shot eval, cost model v1 | Toy-LM end-to-end (reuse spectral-silicon's 100K-param model); then zero-shot on the largest Spark that tests well on the Jetson — **Spark-4B class** (GGUF weights already local), via a memory-aware harness (per-layer streaming dequant / blockwise attention-vs-mixer divergence; Spark-1.7B full-model perplexity as the within-RAM reference). **Kill:** if zero-shot + brief distillation cannot hold perplexity at toy AND small-real scale, the mixer-for-decoders hypothesis dies → fall back to photonic-FFN MVM (photonic-llm-research Stage 1) |
 | **B** | ENOB-noise QAT + mesh GDS spec v0 (Clements → KLayout) + reciprocity-trick validation | **Kill:** if 6-ENOB QAT can't hold quality, the chip stays digital-electronic (the spectral-silicon path still ships) |
 | **C** | IHP SG13G2 companion-die RTL + registration (**2027-03-29**) | Standard: compile → test → commit |
 | **D** | Photonics tile (university seat / CORNERSTONE) → hybrid demo | Budget-dependent; explicit go decision |
