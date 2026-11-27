@@ -1,0 +1,275 @@
+{
+  "config": {
+    "n_layers": 4,
+    "d_model": 64,
+    "d_ff": 256,
+    "seq_len": 128,
+    "batch": 8,
+    "window": 64,
+    "modes": 32,
+    "n_heads": 4,
+    "ffn_act": "swiglu",
+    "tie_embeddings": true,
+    "source_steps": 600,
+    "recovery_steps": 250,
+    "lr": 0.001,
+    "recovery_lr": 0.001,
+    "warmup": 60,
+    "recovery_warmup": 25,
+    "corpus_bytes": 600000,
+    "val_fraction": 0.1,
+    "seed": 2026
+  },
+  "corpus": {
+    "chars": 600000,
+    "vocab": 96,
+    "train_ids": 540000,
+    "val_ids": 60000,
+    "source": "stdlib",
+    "modules_used": [
+      "argparse",
+      "datetime",
+      "difflib",
+      "inspect",
+      "ipaddress",
+      "pathlib",
+      "pickle",
+      "platform"
+    ]
+  },
+  "device": "cpu",
+  "wall_seconds": 1062.098705412005,
+  "params": {
+    "source_attention": 268864,
+    "converted_mixer": 211652,
+    "native_mixer": 211652
+  },
+  "init_ladder": {
+    "uniform_ln_vocab": 4.564348191467836,
+    "fresh_attention_init": 21.810075759887695,
+    "fresh_native_mixer_init": 41.1728630065918
+  },
+  "source": {
+    "final_train": 2.232853784163793,
+    "final_val": 2.4169997533162433,
+    "val_ppl": 11.212169526875241,
+    "best_val": 2.3313366174697876,
+    "steps_per_second": 6.273427613941849,
+    "curve": {
+      "log_step": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600
+      ],
+      "train_loss": [
+        5.6714125967025755,
+        2.5202741408348084,
+        2.393239040374756,
+        2.3649609661102295,
+        2.2782243204116823,
+        2.2476568949222564
+      ],
+      "val_step": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600
+      ],
+      "val_loss": [
+        2.828921675682068,
+        2.579073429107666,
+        2.462422728538513,
+        2.4206771850585938,
+        2.3647348880767822,
+        2.3313366174697876
+      ]
+    }
+  },
+  "converted_zero_shot": {
+    "val": 21.742885462443034,
+    "ppl": 2772140111.977267,
+    "gap_vs_source_nats": 19.32588570912679,
+    "gap_vs_source_ppl_x": 247243863.49426204,
+    "ablation_control_zero_init_mixer_val": 9.688877614339193
+  },
+  "recovered": {
+    "steps": 250,
+    "final_train": 2.2962022972106935,
+    "val": 2.486327536900838,
+    "ppl": 12.017062764614533,
+    "gap_vs_source_nats": 0.0693277835845949,
+    "nats_recovered_per_100_steps": 7.702623170216878,
+    "curve": {
+      "log_step": [
+        50,
+        100,
+        150,
+        200,
+        250
+      ],
+      "train_loss": [
+        8.310958051681519,
+        2.713636403083801,
+        2.424733266830444,
+        2.3875024271011354,
+        2.2905402135849
+      ],
+      "val_step": [
+        50,
+        100,
+        150,
+        200,
+        250
+      ],
+      "val_loss": [
+        3.2191725969314575,
+        2.7158422470092773,
+        2.591939091682434,
+        2.460294485092163,
+        2.4084354639053345
+      ]
+    }
+  },
+  "native": {
+    "final_train": 2.019381942351659,
+    "final_val": 2.2846384763717653,
+    "val_ppl": 9.822134648311714,
+    "best_val": 2.195661187171936,
+    "gap_vs_source_nats": -0.13236127694447797,
+    "steps_per_second": 1.0343352602761582,
+    "curve": {
+      "log_step": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600
+      ],
+      "train_loss": [
+        12.668649377822875,
+        2.6868624234199525,
+        2.4066685926914215,
+        2.237830935716629,
+        2.100886368751526,
+        2.0337691926956176
+      ],
+      "val_step": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600
+      ],
+      "val_loss": [
+        3.463661789894104,
+        2.7367383241653442,
+        2.508362054824829,
+        2.333287239074707,
+        2.222156524658203,
+        2.195661187171936
+      ]
+    }
+  },
+  "samples": {
+    "source_greedy": "def athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe ",
+    "source_temp0.8": "def r):\n\n                                        \"\"acot     belf.00000.ucoured\n                                        detzo",
+    "native_greedy": "def the the the the self._stseststs self._sts self._stself._ststs self._stssererererererst assererst asserst assertin self._",
+    "native_temp0.8": "def re?*angsed_(selut anss bouperate, fais\n        ants lingster.cle:\n                                                      ",
+    "source_greedy_class": "class arerer arerer arerer at athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe athe a",
+    "native_greedy_class": "class and is self._string is self._string ing is self._string ing ing for ing is and argstrentions andes andes and int of not "
+  },
+  "parity": {
+    "fft_vs_mesh_greedy": true,
+    "generate_vs_streaming_fft": true,
+    "generate_vs_streaming_mesh": true
+  },
+  "mixer_dynamics": {
+    "recovered": {
+      "layer_0": {
+        "weight_abs_mean": 0.9802656769752502,
+        "weight_real_abs_mean": 0.9797179698944092,
+        "weight_imag_abs_mean": 0.02524358592927456,
+        "threshold_mean": 0.025684135034680367,
+        "threshold_max": 0.0618789978325367,
+        "modrelu_bias": 0.0
+      },
+      "layer_1": {
+        "weight_abs_mean": 0.969867467880249,
+        "weight_real_abs_mean": 0.9690653085708618,
+        "weight_imag_abs_mean": 0.02999585121870041,
+        "threshold_mean": 0.06804392486810684,
+        "threshold_max": 0.1270294189453125,
+        "modrelu_bias": 0.0
+      },
+      "layer_2": {
+        "weight_abs_mean": 0.9675642251968384,
+        "weight_real_abs_mean": 0.9667461514472961,
+        "weight_imag_abs_mean": 0.03072141855955124,
+        "threshold_mean": 0.08048876374959946,
+        "threshold_max": 0.13741274178028107,
+        "modrelu_bias": 0.0
+      },
+      "layer_3": {
+        "weight_abs_mean": 0.9710740447044373,
+        "weight_real_abs_mean": 0.9704123139381409,
+        "weight_imag_abs_mean": 0.02781202271580696,
+        "threshold_mean": 0.07450702786445618,
+        "threshold_max": 0.12568414211273193,
+        "modrelu_bias": 0.0
+      }
+    },
+    "native": {
+      "layer_0": {
+        "weight_abs_mean": 0.959545373916626,
+        "weight_real_abs_mean": 0.9571403861045837,
+        "weight_imag_abs_mean": 0.05227752774953842,
+        "threshold_mean": 0.0396428182721138,
+        "threshold_max": 0.15151196718215942,
+        "modrelu_bias": 0.0
+      },
+      "layer_1": {
+        "weight_abs_mean": 0.9486159086227417,
+        "weight_real_abs_mean": 0.945830762386322,
+        "weight_imag_abs_mean": 0.05480183660984039,
+        "threshold_mean": 0.1091800332069397,
+        "threshold_max": 0.3016434907913208,
+        "modrelu_bias": 0.0
+      },
+      "layer_2": {
+        "weight_abs_mean": 0.9462380409240723,
+        "weight_real_abs_mean": 0.9439988136291504,
+        "weight_imag_abs_mean": 0.04943234473466873,
+        "threshold_mean": 0.13307994604110718,
+        "threshold_max": 0.33027762174606323,
+        "modrelu_bias": 0.0
+      },
+      "layer_3": {
+        "weight_abs_mean": 0.9490796327590942,
+        "weight_real_abs_mean": 0.9473786354064941,
+        "weight_imag_abs_mean": 0.04428017884492874,
+        "threshold_mean": 0.12599077820777893,
+        "threshold_max": 0.26948463916778564,
+        "modrelu_bias": 0.0
+      }
+    }
+  },
+  "noise_stage_probe": {
+    "noise_std": 0.01,
+    "max_windows": 128,
+    "clean": 2.050486832857132,
+    "window_in": 2.0508582293987274,
+    "spectrum": 2.050513207912445,
+    "mixed_window": 2.051144599914551
+  },
+  "deviations": [
+    "Brief config B32/T256/d128 OOM-killed on the 8GB Jetson (\u22481.6GB mixer activations per layer saved for backward) and was projected at hours; shrunk to B8/T128/d64 (measured peak ~1.3GB, ~17min total) \u2014 steps 600/250/600 instead of ~3000."
+  ],
+  "verdict": "Toy evidence supports the mixer-for-decoders hypothesis through the trained paths only: native-from-scratch at identical budget beats the attention source (val 2.2846 vs 2.4170, ppl 9.82 vs 11.21) with 21.3% fewer params, and zero-shot conversion is fully rescued by a 250-step recovery (21.7429 -> 2.4863, within +0.069 nats / +7% ppl of source). Zero-shot (path A) is dead at this scale: +19.33 nats = untrained level, because identity-init mixer insertion (x + norm(x) per block) drags transplanted weights out of their operating distribution; the zero-init ablation control (9.69) shows most of the damage is the init choice, not lost attention information. Caveats: 270K params, char-level code corpus, one seed, recovery re-trains 42% of the source budget (does not test the retrain-infeasible regime the real converter targets)."
+}
