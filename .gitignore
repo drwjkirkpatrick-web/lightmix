@@ -1,0 +1,9 @@
+.hermes/
+__pycache__/
+*.pyc
+.venv/
+*.pt
+*.gguf
+weights/
+*.log
+.aux
