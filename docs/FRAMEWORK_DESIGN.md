@@ -102,6 +102,8 @@ Generic 1.7B-class decoder (d=2048, L=24, SwiGLU h=5461 — *transparent assumpt
 | Mesh hardware (w=16, 16 cores — Q.ANT-comparable) | 120 MZIs/core, **1,920 MZIs total**, heaters tuned ONCE per model load |
 | Mesh hardware (w=256, 1 core) | 32,640 MZIs — still small for a photonics MPW block |
 
+**Observed correction (module-2 GGUF probe, 2026-11-27):** the real Spark-X2.5-4B spec is 36 layers, d=2560, d_ff=10240, vocab 131072, SwiGLU, tied embeddings — 4.11B params computed, matching the file. Attention is **25.0%** of streamable parameters (not the generic 33.3% — Spark's FFN is proportionally larger), so the batch-1 decode traffic cut is ~25%; mixer energy at the observed spec is 21–319 µJ/token (2,465×–36,962× below the 0.785 J/token baseline), 212 MFLOP/token, 184k crossings/token. All conclusions survive the correction; `scripts/design_arithmetic.py` computes both tables.
+
 **The honest floor:** the FFN survives untouched — 67% of parameters, still streamed from DRAM every token. LightMixer accelerates the *mixer* and cuts ~1/3 of decode traffic; the FFN memory wall stands (Stage E options: OLIX-style SRAM pairing or photonic FFN MVM tiles — the original photonic-llm-research Stage-1 track remains the fallback).
 
 ## 5. Hardware plan

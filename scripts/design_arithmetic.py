@@ -89,3 +89,28 @@ print()
 print("=== precision budget ===")
 print("channel ~6 ENOB vs Q4 weights: needs ENOB-noise-injected QAT (Stage B)")
 print("spectral weights: k complex params/layer/channel-block -> tiny, can stay high-precision digital")
+
+# --- OBSERVED Spark-X2.5-4B spec (module-2 GGUF probe, trusted: d_model=2560,
+#     n_layers=36, d_ff=10240, vocab=131072, swiglu, tied embeddings) ---
+print()
+print("=== OBSERVED Spark-X2.5-4B (from the local GGUF; module-2 verified) ===")
+d_s, L_s, h_s, vocab_s = 2560, 36, 10240, 131072
+attn_s = 4 * d_s * d_s * L_s
+ffn_s = 3 * d_s * h_s * L_s
+gate_s = 16 * d_s * L_s          # Spark's extra per-layer attn_gate (dropped with attention)
+embed_s = vocab_s * d_s          # tied embeddings
+total_s = attn_s + ffn_s + embed_s + gate_s
+print(f"attention  : {attn_s/1e9:.2f} B  ({attn_s/(attn_s+ffn_s):.1%} of streamable params)")
+print(f"FFN       : {ffn_s/1e9:.2f} B")
+print(f"embeddings (tied): {embed_s/1e6:.0f} M; attn_gate extra: {gate_s/1e6:.1f} M")
+print(f"total     : {total_s/1e9:.2f} B params (sanity vs the 4B model file)")
+print(f"decode weight-traffic cut (attention dropped): {attn_s/(attn_s+ffn_s):.1%}")
+fft_w_s = int((w/2) * math.log2(w)) * 6
+decode_s = 2 * fft_w_s * d_s * L_s
+crossings_s = 2 * d_s * L_s
+e_core_s = (decode_s/2) * pJ_lo, (decode_s/2) * pJ_hi
+e_conv_s = crossings_s * fJ_lo, crossings_s * fJ_hi
+e_tot_s = e_core_s[0] + e_conv_s[0], e_core_s[1] + e_conv_s[1]
+print(f"mixer FLOPs/token (w={w}): {decode_s/1e6:.1f} M; crossings/token: {crossings_s/1e3:.0f}k")
+print(f"photonic mixer energy: {e_tot_s[0]*1e6:.1f} - {e_tot_s[1]*1e6:.1f} uJ/token "
+      f"({jetson_J/e_tot_s[1]:,.0f}x-{jetson_J/e_tot_s[0]:,.0f}x below the Jetson baseline)")
