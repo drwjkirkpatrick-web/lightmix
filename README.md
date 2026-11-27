@@ -2,8 +2,8 @@
 
 [![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-115%2F115-brightgreen.svg)](tests/)
-[![Stage: A · modules 1–3 done](https://img.shields.io/badge/stage-A_%C2%B7_module_4_running-yellow.svg)](Project_state.md)
+[![Tests](https://img.shields.io/badge/tests-152%2F152-brightgreen.svg)](tests/)
+[![Stage: A · build complete](https://img.shields.io/badge/stage-A_%C2%B7_build_complete-brightgreen.svg)](Project_state.md)
 
 **Any LLM in. Light does the mixing. A photonic language chip out.**
 
@@ -25,7 +25,7 @@ as the credible target).
 ```bash
 git clone https://github.com/drwjkirkpatrick-web/lightmix.git
 cd lightmix
-python3 -m pytest tests/ -q    # 115 passing (torch required)
+python3 -m pytest tests/ -q    # 152 passing (torch required)
 ```
 
 ## The toy proof (Stage A, module 3 — real numbers)
@@ -45,6 +45,29 @@ parameters; a converted model is fully rescued by a 250-step recovery
 mesh ≡ fft, streaming `decode_step` ≡ full forward. Full report:
 [`results/toy/proof_report.md`](results/toy/proof_report.md).
 
+## Stage A results (modules 1–4, 152/152 tests)
+
+- **Reciprocity closed** in the transfer-matrix physics model: the same MZI
+  mesh run backwards *is* the inverse DFT (Tᵀ to <1e-10 at w=16/64) — one mesh
+  per transform site, no fallback hardware
+- **~6-ENOB photonic channel is effectively free** on the trained model
+  (degradation starts at ENOB 5; QAT stress point 4–5); the spectral path
+  shrugs off −30 dB crosstalk via learned soft-thresholds
+- **modReLU fix chosen by measurement**: straight-through estimator — the only
+  mode that makes the bias learnable (see `results/mesh/modrelu_fix_findings.json`)
+- **Cost model v1** (observed Spark-X2.5-4B spec, batch-1 decode):
+
+| Config | Energy/token | tok/s est |
+|---|---|---|
+| Baseline (full Spark-4B on Jetson, measured) | 785 mJ | 14.4 |
+| Converted, electronic mixer | 624 mJ | 18.1 |
+| Converted + photonic tile | **604 mJ** | 18.7 |
+
+Honest read: the tile buys **~23% energy** over the baseline — the FFN wall
+stands (75% of weight bytes still stream; latency barely moves)
+- **GDS spec v0**: `results/mesh/dft_w16_spec.json` — 120 MZIs, 240 heaters,
+  ~0.19 mm² (CORNERSTONE-class SOI dims, flagged as assumptions pending PDK)
+
 ## Design
 
 See [`docs/FRAMEWORK_DESIGN.md`](docs/FRAMEWORK_DESIGN.md) — architecture,
@@ -57,19 +80,20 @@ kill criteria.
 
 - `lightmix/` — the package: `mixer` (LightMixer block, fft/mesh backends),
   `blocks`/`convert`/`gguf_io` (any-LLM converter), `data`/`baseline`/`train`/
-  `generate` (toy-proof stack), `noise`/`costmodel`/`mesh` (module 4, in flight)
-- `tests/` — 115 passing tests across all modules
+  `generate` (toy-proof stack), `noise`/`costmodel`/`mesh` (photonic reality layer)
+- `tests/` — 152 passing tests across all modules
 - `scripts/` — `design_arithmetic.py` (reproducible efficiency accounting), `toy_proof.py`
-- `results/` — toy-proof checkpoints + report
+- `results/` — toy-proof checkpoints + report; mesh GDS spec + measurement evidence
 - `notes/` — module briefs and completion reports (build audit trail)
 - `Project_state.md` — the live single source of truth
 
 ## Status
 
-Stage A (framework core) in flight — module 4 (photonic noise model, cost
-model, Clements mesh decomposition) running; modules 1–3 committed. Roadmap:
-A framework → B ENOB QAT + mesh GDS → C IHP SG13G2 companion die
-(registration 2027-03-29) → D photonic tile + hybrid demo: a Spark-class
+**Stage A (framework core) complete** — modules 1–4 built, tested (152/152),
+and committed. Next: the Stage A gate — converter mixer-init rework, then the
+Spark-4B zero-shot conversion eval on the Jetson (memory-aware harness).
+Roadmap: A framework → B ENOB 4–5 QAT + KLayout GDS → C IHP SG13G2 companion
+die (registration 2027-03-29) → D photonic tile + hybrid demo: a Spark-class
 model with its token mixing in light.
 
 ## License
